@@ -181,6 +181,8 @@ PlatformInfo > Generic > ROM
 
 ### 3. 从 U 盘试启动
 
+下载后先在仓库根目录核对 `SHA256SUMS.txt`；任何一个文件校验失败都应停止使用。
+
 先使用 U 盘 EFI 验证启动。确认恢复入口可用后，再迁移到内置盘 EFI：
 
 ```text

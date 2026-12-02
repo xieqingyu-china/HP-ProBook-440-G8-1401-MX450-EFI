@@ -261,8 +261,7 @@ EFI 中已保留：
 [GNU General Public License v3.0](LICENSE)。OpenCore 与各内核扩展遵循各自上游许可证，
 见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-机型适配、测试记录、文档与视觉资产由 **谢清宇工作室** 整理。项目成果经过谢清宇与
-AI 助手持续讨论、逐轮实测和反复修订形成。
+机型适配、测试记录、文档与视觉资产由 **谢清宇工作室** 整理。
 
 ## 免责声明
 

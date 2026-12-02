@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/assets/hero.svg" alt="HP ProBook 440 G8 OpenCore EFI 与 1401 MX450 实测报告" width="100%">
+  <img src="./docs/assets/hp-probook-440g8-studio-collaboration.png" alt="谢清宇工作室与 HP ProBook 440 G8 的 1401 / NullMoth MX450 实机适配展示图" width="100%">
 </p>
 
 <h1 align="center">HP ProBook 440 G8 · 1401 / NullMoth MX450 EFI</h1>
@@ -145,6 +145,7 @@ ipc_control_port_options=0
 
 - [测试与实机报告](docs/TEST-REPORT.md)
 - [兼容性与限制](docs/COMPATIBILITY.md)
+- [工作室开源仓库视觉规范](docs/VISUAL-STYLE.md)
 - [脱敏后的硬件原始报告](docs/reports/hardware-original.html)
 - [脱敏后的性能原始报告](docs/reports/performance-original.html)
 - [系统扫描 JSON](docs/reports/system-profile.json)

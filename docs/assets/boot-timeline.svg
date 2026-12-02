@@ -1,0 +1,32 @@
+<svg width="1600" height="620" viewBox="0 0 1600 620" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">MX450 驱动实验时间线</title>
+  <desc id="desc">从正常驱动加载到 nvfbigpu 代理、nmhybrid 崩溃和回退稳定状态</desc>
+  <rect width="1600" height="620" rx="34" fill="#F8FAFC"/>
+  <text x="90" y="88" fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="40" font-weight="800">启动实验与回退</text>
+  <text x="90" y="126" fill="#64748B" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19">每次只增加一个图形变量，便于判断变化来自哪里</text>
+  <path d="M150 292H1450" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+  <g font-family="Segoe UI, Microsoft YaHei, sans-serif">
+    <circle cx="150" cy="292" r="24" fill="#0EA5E9"/>
+    <text x="150" y="360" text-anchor="middle" fill="#0F172A" font-size="22" font-weight="800">基线</text>
+    <text x="150" y="392" text-anchor="middle" fill="#64748B" font-size="16">四个 kext 加载</text>
+    <text x="150" y="418" text-anchor="middle" fill="#EF4444" font-size="16">无 Metal</text>
+
+    <circle cx="570" cy="292" r="24" fill="#F59E0B"/>
+    <text x="570" y="360" text-anchor="middle" fill="#0F172A" font-size="22" font-weight="800">代理面板</text>
+    <text x="570" y="392" text-anchor="middle" fill="#64748B" font-size="16">+ nvfbigpu=1</text>
+    <text x="570" y="418" text-anchor="middle" fill="#EF4444" font-size="16">heads 仍为 0x0</text>
+
+    <circle cx="990" cy="292" r="24" fill="#EF4444"/>
+    <text x="990" y="360" text-anchor="middle" fill="#0F172A" font-size="22" font-weight="800">完整混合</text>
+    <text x="990" y="392" text-anchor="middle" fill="#64748B" font-size="16">+ nmhybrid=1</text>
+    <text x="990" y="418" text-anchor="middle" fill="#B91C1C" font-size="16">内核崩溃</text>
+
+    <circle cx="1410" cy="292" r="24" fill="#22C55E"/>
+    <text x="1410" y="360" text-anchor="middle" fill="#0F172A" font-size="22" font-weight="800">回退</text>
+    <text x="1410" y="392" text-anchor="middle" fill="#64748B" font-size="16">移除 nmhybrid</text>
+    <text x="1410" y="418" text-anchor="middle" fill="#B45309" font-size="16">稳定但仍无 Metal</text>
+  </g>
+  <rect x="90" y="490" width="1420" height="74" rx="18" fill="#E8F2FE" stroke="#BFDBFE"/>
+  <text x="120" y="522" fill="#1D4ED8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" font-weight="800">保留配置</text>
+  <text x="120" y="549" fill="#334155" font-family="Consolas, monospace" font-size="17">nvfb=1  nvaccel=1  nvfbheads=4  nvfbigpu=1  gfxrst=4  -nvrmnoflip</text>
+</svg>

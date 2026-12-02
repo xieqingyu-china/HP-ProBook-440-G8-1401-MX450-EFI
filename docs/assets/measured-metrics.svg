@@ -1,0 +1,49 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">ProBook 440 G8 可见子系统采样指标</title>
+  <desc id="desc">CPU、内存、SSD、网络和电池的单次测试采样；NVIDIA 性能因无 Metal 设备不可测</desc>
+  <rect width="1600" height="900" rx="34" fill="#0B1728"/>
+  <text x="90" y="88" fill="#F8FAFC" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="40" font-weight="800">可见子系统采样</text>
+  <text x="90" y="126" fill="#90A8C0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19">单次会话数据 · 非标准化跑分 · 2026-12-02</text>
+  <g font-family="Segoe UI, Microsoft YaHei, sans-serif">
+    <text x="112" y="205" fill="#DCE9F7" font-size="22">CPU 单核整数测试</text>
+    <rect x="380" y="182" width="850" height="28" rx="14" fill="#172B45"/>
+    <rect x="380" y="182" width="782" height="28" rx="14" fill="#38BDF8"/>
+    <text x="1255" y="205" fill="#7DD3FC" font-size="21" font-weight="700">92 / 100</text>
+
+    <text x="112" y="276" fill="#DCE9F7" font-size="22">内存可利用率</text>
+    <rect x="380" y="253" width="850" height="28" rx="14" fill="#172B45"/>
+    <rect x="380" y="253" width="629" height="28" rx="14" fill="#22C55E"/>
+    <text x="1255" y="276" fill="#86EFAC" font-size="21" font-weight="700">74%</text>
+
+    <text x="112" y="347" fill="#DCE9F7" font-size="22">内存连续吞吐</text>
+    <rect x="380" y="324" width="850" height="28" rx="14" fill="#172B45"/>
+    <rect x="380" y="324" width="546" height="28" rx="14" fill="#06B6D4"/>
+    <text x="1255" y="347" fill="#67E8F9" font-size="21" font-weight="700">32.9 GB/s</text>
+
+    <text x="112" y="418" fill="#DCE9F7" font-size="22">SSD 顺序读取</text>
+    <rect x="380" y="395" width="850" height="28" rx="14" fill="#172B45"/>
+    <rect x="380" y="395" width="619" height="28" rx="14" fill="#8B5CF6"/>
+    <text x="1255" y="418" fill="#C4B5FD" font-size="21" font-weight="700">1457 MB/s</text>
+
+    <text x="112" y="489" fill="#DCE9F7" font-size="22">SSD 顺序写入</text>
+    <rect x="380" y="466" width="850" height="28" rx="14" fill="#172B45"/>
+    <rect x="380" y="466" width="405" height="28" rx="14" fill="#A78BFA"/>
+    <text x="1255" y="489" fill="#C4B5FD" font-size="21" font-weight="700">953 MB/s</text>
+
+    <text x="112" y="560" fill="#DCE9F7" font-size="22">Wi-Fi 平均延迟</text>
+    <rect x="380" y="537" width="850" height="28" rx="14" fill="#172B45"/>
+    <rect x="380" y="537" width="112" height="28" rx="14" fill="#22C55E"/>
+    <text x="1255" y="560" fill="#86EFAC" font-size="21" font-weight="700">17.6 ms</text>
+
+    <text x="112" y="631" fill="#DCE9F7" font-size="22">电量 / 循环</text>
+    <rect x="380" y="608" width="850" height="28" rx="14" fill="#172B45"/>
+    <rect x="380" y="608" width="260" height="28" rx="14" fill="#F59E0B"/>
+    <text x="1255" y="631" fill="#FDE68A" font-size="21" font-weight="700">41% · 375 次</text>
+
+    <rect x="90" y="690" width="1420" height="130" rx="22" fill="#26141A" stroke="#7F2634"/>
+    <text x="120" y="735" fill="#FCA5A5" font-size="24" font-weight="800">NVIDIA GPU 性能：不可测</text>
+    <text x="120" y="770" fill="#FECACA" font-size="19">当前没有 NVIDIA Metal 设备；FPS、游戏帧率和 GPU 跑分不能由系统流畅度反推。</text>
+    <text x="120" y="798" fill="#FECACA" font-size="19">先解决显示头和 Metal 枚举，再建立同一场景、同一分辨率、同一电源模式的比较基线。</text>
+  </g>
+  <text x="800" y="863" text-anchor="middle" fill="#6685A3" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16">数据来自原始性能报告的可见指标；存储型号存在两份报告冲突，未纳入图表</text>
+</svg>

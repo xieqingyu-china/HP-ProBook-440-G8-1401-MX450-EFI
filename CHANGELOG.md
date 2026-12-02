@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0 — 2026-12-02
+
+- 首次公开 HP ProBook 440 G8 的 OpenCore EFI 样本。
+- 记录 macOS 15.8.3、OpenCore DBG-109 与 NullMoth 3.0 的实机状态。
+- 记录 MX450 `10DE:1F97`、Iris Xe `8086:9A49` 和设备拓扑。
+- 收录脱敏后的硬件诊断、性能采样与系统扫描 JSON。
+- 增加项目总览、兼容性矩阵、启动实验时间线和实测指标图谱。
+- 明确标注 NVIDIA Metal 不可用、HDMI 无画面和 `nmhybrid` 崩溃风险。

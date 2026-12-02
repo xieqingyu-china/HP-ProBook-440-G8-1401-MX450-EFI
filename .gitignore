@@ -1,0 +1,8 @@
+.DS_Store
+._*
+Thumbs.db
+*.bak
+*.before-*
+config.plist.*-backup-*
+opencore-*.txt
+panic-*.txt

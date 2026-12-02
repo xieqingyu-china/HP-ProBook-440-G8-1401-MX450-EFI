@@ -1,0 +1,31 @@
+<svg width="1600" height="980" viewBox="0 0 1600 980" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">ProBook 440 G8 功能状态矩阵</title>
+  <desc id="desc">启动、核显显示和驱动加载可用；NVIDIA Metal、HDMI 和混合输出未完成</desc>
+  <rect width="1600" height="980" rx="34" fill="#071426"/>
+  <linearGradient id="accent" x1="100" y1="0" x2="1500" y2="0" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#38BDF8"/>
+    <stop offset="1" stop-color="#4F7DFF"/>
+  </linearGradient>
+  <text x="90" y="90" fill="#F8FAFC" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="40" font-weight="800">实机功能状态</text>
+  <text x="90" y="128" fill="#8FA9C2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19">macOS 15.8.3 · 2026-12-02 · 以实机证据为准</text>
+  <rect x="90" y="166" width="1420" height="700" rx="22" fill="#0B1C32" stroke="#1E3A5F"/>
+  <g font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20">
+    <text x="128" y="214" fill="#7DD3FC" font-weight="700">模块</text><text x="900" y="214" fill="#7DD3FC" font-weight="700">状态</text><text x="1120" y="214" fill="#7DD3FC" font-weight="700">说明</text>
+    <g fill="#DDEBFA">
+      <text x="128" y="273">OpenCore 启动</text><text x="128" y="342">Intel 内屏</text><text x="128" y="411">NullMoth kext</text><text x="128" y="480">NVIDIA Metal</text><text x="128" y="549">HDMI 外屏</text><text x="128" y="618">混合显卡</text><text x="128" y="687">Wi-Fi / 蓝牙</text><text x="128" y="756">睡眠 / 触控板手势</text>
+      <text x="1120" y="273">成功交接 macOS</text><text x="1120" y="342">1920 × 1080</text><text x="1120" y="411">四个组件均加载</text><text x="1120" y="480">无可用 GPU</text><text x="1120" y="549">冷启动仍无画面</text><text x="1120" y="618">nmhybrid 崩溃</text><text x="1120" y="687">已识别并连接</text><text x="1120" y="756">尚未完整验证</text>
+    </g>
+    <g>
+      <rect x="795" y="246" width="104" height="38" rx="19" fill="#123E2E" stroke="#22C55E"/><text x="847" y="272" text-anchor="middle" fill="#86EFAC" font-size="16" font-weight="700">可用</text>
+      <rect x="795" y="315" width="104" height="38" rx="19" fill="#123E2E" stroke="#22C55E"/><text x="847" y="341" text-anchor="middle" fill="#86EFAC" font-size="16" font-weight="700">可用</text>
+      <rect x="795" y="384" width="104" height="38" rx="19" fill="#123E2E" stroke="#22C55E"/><text x="847" y="410" text-anchor="middle" fill="#86EFAC" font-size="16" font-weight="700">已加载</text>
+      <rect x="795" y="453" width="104" height="38" rx="19" fill="#4A1D24" stroke="#EF4444"/><text x="847" y="479" text-anchor="middle" fill="#FCA5A5" font-size="16" font-weight="700">失败</text>
+      <rect x="795" y="522" width="104" height="38" rx="19" fill="#4A1D24" stroke="#EF4444"/><text x="847" y="548" text-anchor="middle" fill="#FCA5A5" font-size="16" font-weight="700">失败</text>
+      <rect x="795" y="591" width="104" height="38" rx="19" fill="#4A1D24" stroke="#EF4444"/><text x="847" y="617" text-anchor="middle" fill="#FCA5A5" font-size="16" font-weight="700">崩溃</text>
+      <rect x="795" y="660" width="104" height="38" rx="19" fill="#123E2E" stroke="#22C55E"/><text x="847" y="686" text-anchor="middle" fill="#86EFAC" font-size="16" font-weight="700">可用</text>
+      <rect x="795" y="729" width="104" height="38" rx="19" fill="#493D15" stroke="#F59E0B"/><text x="847" y="755" text-anchor="middle" fill="#FDE68A" font-size="16" font-weight="700">待验证</text>
+    </g>
+  </g>
+  <rect x="90" y="895" width="1420" height="44" rx="12" fill="#0F2A46"/>
+  <text x="800" y="924" text-anchor="middle" fill="#9FB7CF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17">建议：先更新 NullMoth 3.1，再逐项测试一个实验开关；失败时使用 1401 恢复入口</text>
+</svg>

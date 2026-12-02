@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黑苹果系统性能报告</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#ffffff; --ink:#1e293b; --sub:#64748b; --line:#e8edf3;
+    --blue:#2563eb; --violet:#8b5cf6; --green:#10b981; --amber:#f59e0b; --red:#ef4444;
+    --shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;padding:32px 20px 60px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto}
+
+  /* header */
+  header{background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 100%);color:#fff;
+    border-radius:20px;padding:34px 38px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+    background:rgba(255,255,255,.08);border-radius:50%}
+  header h1{font-size:27px;font-weight:700;letter-spacing:.5px}
+  header .sub{margin-top:8px;font-size:14px;opacity:.9}
+  header .tags{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  header .tag{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);
+    padding:4px 12px;border-radius:20px;font-size:12px;backdrop-filter:blur(4px)}
+
+  /* summary */
+  .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  .kpi{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);
+    border:1px solid var(--line)}
+  .kpi .label{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:.3px}
+  .kpi .val{font-size:30px;font-weight:750;margin-top:6px;line-height:1.1}
+  .kpi .unit{font-size:14px;font-weight:600;color:var(--sub);margin-left:2px}
+  .kpi .note{font-size:11.5px;color:var(--sub);margin-top:8px}
+  .kpi .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+  /* section */
+  section{background:var(--card);border-radius:16px;padding:24px 28px;margin-top:18px;
+    box-shadow:var(--shadow);border:1px solid var(--line)}
+  h2{font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  h2 .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    font-size:15px;color:#fff;flex-shrink:0}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 30px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;
+    border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .k{color:var(--sub);font-size:13.5px}
+  .row .v{font-weight:600;font-size:14px;text-align:right}
+  .badge{display:inline-block;padding:2px 10px;border-radius:6px;font-size:12px;font-weight:600}
+  .b-green{background:#ecfdf5;color:#047857}
+  .b-amber{background:#fffbeb;color:#b45309}
+  .b-red{background:#fef2f2;color:#b91c1c}
+  .b-blue{background:#eff6ff;color:#1d4ed8}
+  .b-gray{background:#f1f5f9;color:#475569}
+
+  /* bar */
+  .bar{height:8px;background:#eef2f7;border-radius:6px;overflow:hidden;margin-top:6px}
+  .bar > i{display:block;height:100%;border-radius:6px}
+
+  /* gpu cards */
+  .gpu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .gcard{border:1px solid var(--line);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden}
+  .gcard.primary{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border-color:#dbeafe}
+  .gcard .gt{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .gcard .role{margin-top:4px;font-size:12px;color:var(--sub)}
+  .gcard .big{font-size:22px;font-weight:750;margin-top:14px}
+  .gcard .meta{font-size:12px;color:var(--sub);margin-top:4px}
+  .pill{position:absolute;top:14px;right:14px;font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:700}
+
+  /* issue */
+  .issue{display:flex;gap:14px;padding:14px 16px;border-radius:12px;background:#fffbeb;
+    border:1px solid #fde68a;margin-top:12px}
+  .issue.crit{background:#fef2f2;border-color:#fecaca}
+  .issue .ic{font-size:18px;flex-shrink:0}
+  .issue .tt{font-weight:700;font-size:14px}
+  .issue .ds{font-size:13px;color:var(--sub);margin-top:3px}
+
+  /* advice */
+  .adv{counter-reset:a}
+  .adv .item{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .adv .item:last-child{border:none}
+  .adv .n{counter-increment:a;flex-shrink:0;width:26px;height:26px;border-radius:50%;
+    background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;display:grid;place-items:center;
+    font-size:13px;font-weight:700}
+  .adv .n::before{content:counter(a)}
+  .adv .tx{font-size:14px}
+  .adv .tx b{font-weight:700}
+
+  footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:28px;line-height:1.8}
+  @media(max-width:720px){.summary{grid-template-columns:repeat(2,1fr)}.grid,.gpu{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>黑苹果系统性能报告</h1>
+  <div class="sub">Hackintosh-ProBook440-G8 · 采集时间 2026-12-02 16:15 · 本次开机已运行 15 分钟</div>
+  <div class="tags">
+    <span class="tag">macOS 15.8.3 (24H241)</span>
+    <span class="tag">Hackintosh / OpenCore</span>
+    <span class="tag">i5-1135G7 + MX450</span>
+    <span class="tag">NullMoth 3.0 驱动</span>
+  </div>
+</header>
+
+<div class="summary">
+  <div class="kpi">
+    <div class="label">系统负载 (1/5/15分)</div>
+    <div class="val">4.35<span class="unit">/10.3/14.8</span></div>
+    <div class="note"><span class="dot" style="background:var(--amber)"></span>开机初期偏高，持续回落中</div>
+  </div>
+  <div class="kpi">
+    <div class="label">内存空闲</div>
+    <div class="val">74<span class="unit">%</span></div>
+    <div class="note"><span class="dot" style="background:var(--green)"></span>8 GB · 无 Swap，压力健康</div>
+  </div>
+  <div class="kpi">
+    <div class="label">CPU 温度</div>
+    <div class="val">68<span class="unit">°C</span></div>
+    <div class="note"><span class="dot" style="background:var(--amber)"></span>正常偏高（负载回落中）</div>
+  </div>
+  <div class="kpi">
+    <div class="label">电池健康</div>
+    <div class="val" style="color:var(--red)">需维修</div>
+    <div class="note"><span class="dot" style="background:var(--red)"></span>375 次循环 · Service Recommended</div>
+  </div>
+</div>
+
+<section>
+  <h2><span class="ico" style="background:var(--blue)">▣</span>处理器与系统</h2>
+  <div class="grid">
+    <div>
+      <div class="row"><span class="k">处理器</span><span class="v">Intel Core i5-1135G7</span></div>
+      <div class="row"><span class="k">架构 / 制程</span><span class="v">Tiger Lake / 11代</span></div>
+      <div class="row"><span class="k">核心 / 线程</span><span class="v">4 核 / 4 线程</span></div>
+      <div class="row"><span class="k">基准频率</span><span class="v">2.40 GHz</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="k">系统版本</span><span class="v">macOS 15.8.3</span></div>
+      <div class="row"><span class="k">内核版本</span><span class="v">24H241</span></div>
+      <div class="row"><span class="k">开机时间</span><span class="v">15:59:52</span></div>
+      <div class="row"><span class="k">当前供电</span><span class="v">交流电 · 充电中 26%</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="ico" style="background:var(--violet)">▦</span>内存</h2>
+  <div class="grid">
+    <div>
+      <div class="row"><span class="k">物理内存</span><span class="v">8.0 GB</span></div>
+      <div class="row"><span class="k">系统空闲</span><span class="v">74%</span></div>
+      <div class="row"><span class="k">Swap 交换</span><span class="v"><span class="badge b-green">0 MB · 未使用</span></span></div>
+      <div class="row"><span class="k">页面换入 / 换出</span><span class="v">752,973 / 8,586</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="k">内存压缩 / 解压</span><span class="v">215,551 / 66,941</span></div>
+      <div class="row"><span class="k">Wired 内存</span><span class="v">≈1.8 GB</span></div>
+      <div style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub)">
+          <span>内存占用（估算）</span><span>≈26%</span></div>
+        <div class="bar"><i style="width:26%;background:linear-gradient(90deg,#10b981,#34d399)"></i></div>
+      </div>
+      <div style="margin-top:14px;font-size:12.5px;color:var(--sub)">
+        无 Swap、空闲充足，内存子系统状态健康。
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="ico" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">◈</span>显卡与显示</h2>
+  <div class="gpu">
+    <div class="gcard primary">
+      <span class="pill b-blue">画面输出</span>
+      <div class="gt">Intel Iris Xe</div>
+      <div class="role">核显 · 内置 · 负责内屏显示输出</div>
+      <div class="big">1920 × 1080</div>
+      <div class="meta">设备 ID 0x9A49 · 共享显存 7 MB · 24位色深 · 主显示器</div>
+    </div>
+    <div class="gcard">
+      <span class="pill b-amber">渲染加速</span>
+      <div class="gt">NVIDIA GeForce MX450</div>
+      <div class="role">独显 · PCIe x4 · NullMoth 3.0 转译驱动</div>
+      <div class="big">2 GB</div>
+      <div class="meta">设备 ID 0x1F97 · 4 个驱动 kext 已加载 · Metal 转译</div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div>
+      <div class="row"><span class="k">NullMoth 驱动版本</span><span class="v">3.0 <span class="badge b-green">正常</span></span></div>
+      <div class="row"><span class="k">已加载 kext</span><span class="v">NVRM / NVAccel / NVRMFB / NVRMAGDC</span></div>
+      <div class="row"><span class="k">Lilu</span><span class="v">1.7.3 <span class="badge b-green">正常</span></span></div>
+    </div>
+    <div>
+      <div class="row"><span class="k">撕裂修复</span><span class="v"><span class="badge b-green">-nvrmnoflip 已启用</span></span></div>
+      <div class="row"><span class="k">零拷贝扫描输出</span><span class="v"><span class="badge b-green">已关闭 (fb=0)</span></span></div>
+      <div class="row"><span class="k">显卡工作模式</span><span class="v">核显输出 + N 卡渲染 (nvfbigpu=1)</span></div>
+    </div>
+  </div>
+  <div style="margin-top:14px;font-size:12.5px;color:var(--sub);background:#f8fafc;padding:12px 14px;border-radius:10px">
+    <b>说明：</b>这是无 MUX 独显直出的笔记本，内屏与 HDMI 口物理上接在核显上；N 卡通过 NullMoth
+    转译层负责渲染。该架构下动画密集场景（如启动台）性能受限，属驱动层固有限制。
+  </div>
+</section>
+
+<section>
+  <h2><span class="ico" style="background:var(--green)">▤</span>存储与网络</h2>
+  <div class="grid">
+    <div>
+      <div class="row"><span class="k">磁盘</span><span class="v">Intel SSDPEKNW512G8H</span></div>
+      <div class="row"><span class="k">容量 / 类型</span><span class="v">512 GB NVMe · PCIe · SSD</span></div>
+      <div class="row"><span class="k">SMART 状态</span><span class="v"><span class="badge b-green">Verified</span></span></div>
+      <div style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub)">
+          <span>磁盘占用 22 GB / 477 GB</span><span>5%</span></div>
+        <div class="bar"><i style="width:5%;background:linear-gradient(90deg,#2563eb,#60a5fa)"></i></div>
+      </div>
+    </div>
+    <div>
+      <div class="row"><span class="k">Wi-Fi 接口</span><span class="v">en0 <span class="badge b-green">已连接</span></span></div>
+      <div class="row"><span class="k">IP 地址</span><span class="v">192.0.2.10</span></div>
+      <div class="row"><span class="k">Wi-Fi 驱动</span><span class="v">AirportItlwm 2.4.0（原生）</span></div>
+      <div class="row"><span class="k">网卡</span><span class="v">Intel AX201 (8086:A0F0)</span></div>
+      <div style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub)">
+          <span>磁盘读取（采样）</span><span>7.6 MB/s</span></div>
+        <div class="bar"><i style="width:12%;background:linear-gradient(90deg,#8b5cf6,#a78bfa)"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="ico" style="background:var(--amber)">⚡</span>电池与稳定性</h2>
+  <div class="grid">
+    <div>
+      <div class="row"><span class="k">当前电量</span><span class="v">26% · 充电中 · 约 1 小时充满</span></div>
+      <div class="row"><span class="k">循环次数</span><span class="v">375 次</span></div>
+      <div class="row"><span class="k">满充容量</span><span class="v">2895 mAh</span></div>
+      <div class="row"><span class="k">健康状态</span><span class="v"><span class="badge b-red">建议维修</span></span></div>
+    </div>
+    <div>
+      <div class="row"><span class="k">内核崩溃记录</span><span class="v">1 次（今日 14:47）</span></div>
+      <div class="row"><span class="k">关机卡顿记录</span><span class="v">4 次 shutdown_stall</span></div>
+      <div class="row"><span class="k">WindowServer 崩溃</span><span class="v"><span class="badge b-green">本次启动 0 次</span></span></div>
+      <div class="row"><span class="k">引导参数</span><span class="v" style="font-size:11px">…nvfbigpu=1 gfxrst=4 -nvrmnoflip</span></div>
+    </div>
+  </div>
+  <div class="issue crit">
+    <div class="ic">🔋</div>
+    <div><div class="tt">电池健康度差</div>
+      <div class="ds">375 次循环后被系统标记为「Service Recommended」，满充容量衰减明显。这是硬件老化，配置无法修复，需要更换电池。</div></div>
+  </div>
+  <div class="issue">
+    <div class="ic">⚠️</div>
+    <div><div class="tt">多次关机卡顿（shutdown_stall）</div>
+      <div class="ds">今天 14:51 / 15:12 / 15:38 / 15:59 出现 4 次关机停滞，通常与 NullMoth 驱动卸载或关机时 GPU 状态切换有关。不影响使用，但关机可能变慢。</div></div>
+  </div>
+  <div class="issue">
+    <div class="ic">📉</div>
+    <div><div class="tt">开机后负载偏高</div>
+      <div class="ds">15 分钟负载均值仍达 14.8，但 1 分钟值已回落到 4.35，呈下降趋势——主要是开机后系统索引与缓存建立，属正常现象。稳定后预计回到 1–3 区间。</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="ico" style="background:var(--blue)">✦</span>综合评估与建议</h2>
+  <div class="grid" style="margin-bottom:8px">
+    <div>
+      <div class="row"><span class="k">CPU / 内存 / 存储</span><span class="v"><span class="badge b-green">健康</span></span></div>
+      <div class="row"><span class="k">Wi-Fi / 显示输出</span><span class="v"><span class="badge b-green">正常</span></span></div>
+      <div class="row"><span class="k">N 卡渲染（转译）</span><span class="v"><span class="badge b-amber">可用但受限</span></span></div>
+    </div>
+    <div>
+      <div class="row"><span class="k">电池</span><span class="v"><span class="badge b-red">需更换</span></span></div>
+      <div class="row"><span class="k">系统稳定性</span><span class="v"><span class="badge b-amber">偶发卡顿</span></span></div>
+      <div class="row"><span class="k">整体可用性</span><span class="v"><span class="badge b-green">良好</span></span></div>
+    </div>
+  </div>
+  <div class="adv">
+    <div class="item"><div class="n"></div><div class="tx"><b>换电池</b> —— 唯一需要优先处理的硬件问题，健康度已到更换阈值。</div></div>
+    <div class="item"><div class="n"></div><div class="tx"><b>接受 N 卡的性能上限</b> —— MX450 仅 2GB 显存 + Metal→Vulkan 转译，动画密集场景卡顿是架构限制，调优只能缓解。要根治需换 AMD 免驱卡。</div></div>
+    <div class="item"><div class="n"></div><div class="tx"><b>关机卡顿可观察</b> —— 若变严重，可在 1401 设置里检查驱动的关机清理逻辑；当前不影响日常使用。</div></div>
+    <div class="item"><div class="n"></div><div class="tx"><b>保持当前配置</b> —— 原生 Wi-Fi、撕裂修复、显卡分工均已验证生效，无需再改动引导参数。</div></div>
+  </div>
+</section>
+
+<footer>
+  本报告由本机系统探针实时采集生成 · 数据来自 sysctl / system_profiler / ioreg / powermetrics / kmutil<br>
+  采集时间 2026-12-02 16:15 (GMT+8) · 仅供参考
+</footer>
+
+</div>
+</body>
+</html>

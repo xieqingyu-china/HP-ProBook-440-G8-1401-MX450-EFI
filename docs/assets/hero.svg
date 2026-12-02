@@ -1,0 +1,42 @@
+<svg width="1600" height="560" viewBox="0 0 1600 560" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">HP ProBook 440 G8 · 1401 / NullMoth MX450 EFI</title>
+  <desc id="desc">谢清宇工作室整理的 HP ProBook 440 G8 黑苹果 EFI 与实机测试报告</desc>
+  <defs>
+    <linearGradient id="bg" x1="80" y1="0" x2="1520" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071426"/>
+      <stop offset="0.55" stop-color="#0A2039"/>
+      <stop offset="1" stop-color="#07111F"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="760" y1="0" x2="1240" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#4F7DFF"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="560" rx="34" fill="url(#bg)"/>
+  <circle cx="1320" cy="80" r="180" fill="#2563EB" opacity="0.18" filter="url(#glow)"/>
+  <circle cx="1160" cy="470" r="200" fill="#06B6D4" opacity="0.10" filter="url(#glow)"/>
+  <path d="M640 0V560M960 0V560M1280 0V560" stroke="#8AC9FF" stroke-opacity="0.07"/>
+  <path d="M0 140H1600M0 280H1600M0 420H1600" stroke="#8AC9FF" stroke-opacity="0.06"/>
+  <g transform="translate(84 112) scale(0.42)">
+    <path fill="#F8FAFC" d="M 22.5 23.0 L 218.0 179.5 L 194.0 202.5 L 191.0 206.5 L 193.0 211.0 L 304.5 292.0 L 360.5 335.0 L 361.9 333.3 L 366.0 345.5 L 453.0 534.0 L 261.0 365.5 L 285.6 345.4 L 284.5 340.0 L 213.5 285.0 L 124.5 220.0 L 121.0 219.0 L 118.5 214.0 L 117.3 214.8 L 116.0 209.5 L 38.0 57.5 L 22.5 23.0 Z M 443.5 23.0 L 445.0 23.5 L 444.0 26.5 L 376.0 160.5 L 346.0 214.5 L 310.5 273.0 L 224.0 203.5 L 338.5 107.0 L 443.5 23.0 Z M 184.5 288.0 L 186.5 288.0 L 255.0 343.5 L 22.0 534.0 L 56.0 471.5 L 83.0 427.5 L 134.0 353.5 L 184.5 288.0 Z"/>
+  </g>
+  <text x="390" y="120" fill="#7DD3FC" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="4">XIEQINGYU PROGRAM STUDIO</text>
+  <text x="390" y="218" fill="#F8FAFC" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="68" font-weight="800">HP ProBook 440 G8</text>
+  <text x="390" y="292" fill="url(#accent)" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="42" font-weight="700">1401 / NullMoth MX450 EFI</text>
+  <text x="392" y="356" fill="#A8C3DD" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="25">macOS 15.8.3  ·  OpenCore DBG-109  ·  Black Apple field report</text>
+  <g transform="translate(390 410)">
+    <rect width="250" height="72" rx="16" fill="#0EA5E9" fill-opacity="0.12" stroke="#38BDF8" stroke-opacity="0.35"/>
+    <text x="24" y="29" fill="#94A3B8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15">GPU</text>
+    <text x="24" y="54" fill="#F8FAFC" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">MX450 10DE:1F97</text>
+    <rect x="270" width="250" height="72" rx="16" fill="#F59E0B" fill-opacity="0.10" stroke="#F59E0B" stroke-opacity="0.35"/>
+    <text x="294" y="29" fill="#94A3B8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15">IGPU</text>
+    <text x="294" y="54" fill="#F8FAFC" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">Iris Xe 8086:9A49</text>
+    <rect x="540" width="290" height="72" rx="16" fill="#22C55E" fill-opacity="0.10" stroke="#22C55E" stroke-opacity="0.35"/>
+    <text x="564" y="29" fill="#94A3B8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15">STATUS</text>
+    <text x="564" y="54" fill="#F8FAFC" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">BOOTS · METAL PENDING</text>
+  </g>
+  <text x="1490" y="516" text-anchor="end" fill="#6685A3" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18">2026-12-02 · research snapshot</text>
+</svg>

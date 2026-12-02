@@ -1,0 +1,10 @@
+# Normalize text files and treat EFI binaries as binary data.
+* text=auto eol=lf
+*.efi binary
+*.aml binary
+*.kext/** binary
+*.icns binary
+*.png binary
+*.jpg binary
+*.woff binary
+*.woff2 binary

@@ -1,0 +1,25 @@
+category,metric,value,unit,status,source,note
+system,macOS,15.8.3,version,observed,hardware report,24H241
+system,OpenCore,DBG-109-2026-11-08,version,observed,screenshot,EFI boot snapshot
+system,NullMoth,3.0,version,observed,performance report,four system-side kexts loaded
+cpu,model,i5-1135G7,model,observed,hardware report,Tiger Lake-UP3
+cpu,physical cores,4,count,observed,hardware report,
+cpu,integer benchmark,92,relative score,reported,performance report,single-session test
+gpu,Intel Iris Xe device,8086:9A49,PCI ID,observed,system profile,connected to internal panel
+gpu,NVIDIA MX450 device,10DE:1F97,PCI ID,observed,system profile,discrete GPU
+gpu,NullMoth display heads,0,count,observed,hardware report,nvrm-display = heads 0x0
+gpu,NVIDIA Metal device,not available,status,failed,screenshot and report,loaded without Metal device
+gpu,HDMI output,no picture,status,failed,hardware report,external monitor remained dark
+gpu,hybrid mode,kernel panic,status,failed,hardware report,nmhybrid was removed
+memory,capacity,8,GB,observed,hardware report,
+memory,free,74,percent,reported,performance report,sampling moment
+memory,swap,0,MB,reported,performance report,sampling moment
+memory,memory bandwidth,32.9,GB/s,reported,performance report,one read/write test
+storage,sequential read,1457,MB/s,reported,performance report,1 GB file
+storage,sequential write,953,MB/s,reported,performance report,1 GB file
+network,wifi average latency,17.6,ms,reported,performance report,3 pings
+network,packet loss,0,percent,reported,performance report,3 pings
+battery,cycle count,375,cycles,reported,performance report,service recommended
+battery,current charge,41,percent,reported,hardware report,sampling moment
+stability,kernel panic,1,count,reported,performance report,nmhybrid experiment
+stability,shutdown stalls,4+,count,reported,performance report,conflicting later report says 6+

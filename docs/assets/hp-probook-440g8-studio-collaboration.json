@@ -1,0 +1,22 @@
+{
+  "generator": "qwen-image-2.1-turbo",
+  "execution": "local",
+  "serviceUrl": "http://127.0.0.1:8316",
+  "mode": "image-to-image",
+  "requestSize": "1184x384",
+  "finalSize": "2048x640",
+  "upscaledAfterGeneration": true,
+  "generatedSize": "1184x384",
+  "postprocess": "official-logo-cleanup",
+  "strength": 0.4,
+  "referenceImages": [
+    "docs/assets/studio-banner-white.png",
+    "docs/assets/hp-logo-2025.svg"
+  ],
+  "prompt": "Create a polished horizontal co-brand collaboration lockup on a clean white background with generous margins. On the left, faithfully reproduce the supplied Xieqingyu Program Studio white banner logo, including the black abstract geometric X mark and both wordmarks \"谢清宇工作室\" and \"XIEQINGYU PROGRAM STUDIO\". The X mark must have no colored diagonal line or seam inside it; keep only the thin blue underline beneath the English wordmark. In the center, place one clean thin vertical neutral-gray divider. On the right, faithfully reproduce the supplied official HP circular hp logo in its official deep blue. Keep both logos crisp, aligned on one horizontal axis, with balanced spacing. Do not add any other text, icons, decorations, borders, gradients, or background elements. Clean flat vector-style logo sheet, 3.2:1 ultra-wide composition.",
+  "negativePrompt": "extra text, misspelled Chinese, warped letters, duplicate logos, colored diagonal line inside the studio mark, stripe through X, vertical stripe through text, noise, clutter, border, gradient background, decorative icons",
+  "createdAt": "2026-12-02T09:18:30.773Z",
+  "elapsedSeconds": 24.6,
+  "output": "docs/assets/hp-probook-440g8-studio-collaboration.png",
+  "sha256": "48f6cc7579dc16f7d187c7a206c0dac804874b14912b0109944868999c19ebc2"
+}

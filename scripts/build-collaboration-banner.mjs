@@ -1,83 +1,212 @@
-import { mkdir, readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-const sharp = (await import(process.env.SHARP_MODULE || "sharp")).default;
+import { pathToFileURL } from "node:url";
+
+const sharpEntry = process.env.SHARP_MODULE
+  ? path.extname(process.env.SHARP_MODULE)
+    ? process.env.SHARP_MODULE
+    : path.join(process.env.SHARP_MODULE, "dist", "index.mjs")
+  : null;
+const sharpModule = sharpEntry ? pathToFileURL(sharpEntry).href : "sharp";
+const sharp = (await import(sharpModule)).default;
 
 const root = path.resolve(import.meta.dirname, "..");
 const assets = path.join(root, "docs", "assets");
-const product = await readFile(path.join(assets, "hp-probook-product-visual.png"));
-const mark = await readFile(path.join(assets, "studio-mark-dark.svg"));
+const serviceUrl = (
+  process.env.QWEN_IMAGE_WORKBENCH_URL || "http://127.0.0.1:8316"
+).replace(/\/+$/, "");
+const requestSize = process.env.QWEN_BANNER_SIZE || "1536x480";
+const strength = process.env.QWEN_BANNER_STRENGTH || "0.40";
+const finalWidth = 2048;
+const finalHeight = 640;
 
-const productCard = await sharp(product)
-  .resize(560, 520, { fit: "cover", position: "centre" })
-  .composite([
-    {
-      input: Buffer.from(
-        '<svg width="560" height="520" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="558" height="518" rx="24" fill="none" stroke="#D8E4EF" stroke-width="2"/></svg>'
-      )
-    }
-  ])
+const [studioSource, hpLogo] = await Promise.all([
+  readFile(path.join(assets, "studio-banner-white.png")),
+  readFile(path.join(assets, "hp-logo-2025.svg")),
+]);
+
+// The local Qwen image-to-image endpoint accepts raster references.
+const hpReference = await sharp(hpLogo, { density: 300 })
+  .resize(1000, 1000, { fit: "contain" })
   .png()
   .toBuffer();
 
-const markData = ["data", ":image/svg+xml;base64,", mark.toString("base64")].join("");
-const productData = ["data", ":image/png;base64,", productCard.toString("base64")].join("");
+const prompt = [
+  "Create a polished horizontal co-brand collaboration lockup on a clean white background with generous margins.",
+  "On the left, faithfully reproduce the supplied Xieqingyu Program Studio white banner logo, including the black abstract geometric X mark and both wordmarks \"谢清宇工作室\" and \"XIEQINGYU PROGRAM STUDIO\".",
+  "The X mark must have no colored diagonal line or seam inside it; keep only the thin blue underline beneath the English wordmark.",
+  "In the center, place one clean thin vertical neutral-gray divider.",
+  "On the right, faithfully reproduce the supplied official HP circular hp logo in its official deep blue.",
+  "Keep both logos crisp, aligned on one horizontal axis, with balanced spacing.",
+  "Do not add any other text, icons, decorations, borders, gradients, or background elements.",
+  "Clean flat vector-style logo sheet, 3.2:1 ultra-wide composition.",
+].join(" ");
 
-const font = "'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif";
-const mono = "'Cascadia Code','SFMono-Regular','Consolas','Liberation Mono',monospace";
+const negativePrompt = [
+  "extra text",
+  "misspelled Chinese",
+  "warped letters",
+  "duplicate logos",
+  "colored diagonal line inside the studio mark",
+  "stripe through X",
+  "vertical stripe through text",
+  "noise",
+  "clutter",
+  "border",
+  "gradient background",
+  "decorative icons",
+].join(", ");
 
-const overlay = Buffer.from(`<svg width="2048" height="640" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="0.62" stop-color="#F8FBFE"/>
-      <stop offset="1" stop-color="#EEF6FC"/>
-    </linearGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="#E7F0F7" stroke-width="1"/>
-    </pattern>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
-      <feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="#345B81" flood-opacity="0.11"/>
-    </filter>
-    <clipPath id="productClip"><rect x="1418" y="60" width="560" height="520" rx="26"/></clipPath>
-  </defs>
-  <rect width="2048" height="640" fill="url(#bg)"/>
-  <rect width="2048" height="640" fill="url(#grid)"/>
-  <rect width="2048" height="8" fill="#2F70B7"/>
-  <circle cx="1780" cy="110" r="260" fill="#DDF1FC" opacity="0.6"/>
-  <path d="M1338 62V578" stroke="#D7E4EF" stroke-width="2"/>
-
-  <image x="126" y="176" width="132" height="148" href="${markData}" xlink:href="${markData}"/>
-  <text x="282" y="206" fill="#2F70B7" font-family="${mono}" font-size="16" font-weight="700" letter-spacing="2.2">XIEQINGYU PROGRAM STUDIO</text>
-  <text x="282" y="261" fill="#10243A" font-family="${font}" font-size="38" font-weight="800">谢清宇工作室</text>
-  <text x="282" y="300" fill="#647D94" font-family="${font}" font-size="18">产品工程 · 本地 AI · 系统适配 · 互动内容</text>
-
-  <text x="126" y="408" fill="#0F2740" font-family="${font}" font-size="64" font-weight="800">HP ProBook 440 G8</text>
-  <text x="126" y="462" fill="#2F70B7" font-family="${font}" font-size="29" font-weight="700">1401 / NullMoth MX450 实机适配记录</text>
-
-  <rect x="126" y="500" width="224" height="46" rx="23" fill="#EAF4FC" stroke="#CEE3F2"/>
-  <text x="238" y="530" fill="#245A8B" text-anchor="middle" font-family="${mono}" font-size="16" font-weight="700">macOS 15.8.3</text>
-  <rect x="366" y="500" width="204" height="46" rx="23" fill="#EAF4FC" stroke="#CEE3F2"/>
-  <text x="468" y="530" fill="#245A8B" text-anchor="middle" font-family="${mono}" font-size="16" font-weight="700">OpenCore DBG-109</text>
-  <rect x="586" y="500" width="238" height="46" rx="23" fill="#EAF4FC" stroke="#CEE3F2"/>
-  <text x="705" y="530" fill="#245A8B" text-anchor="middle" font-family="${mono}" font-size="16" font-weight="700">MX450 · 10DE:1F97</text>
-
-  <text x="126" y="594" fill="#73879A" font-family="${font}" font-size="16">社区 macOS 兼容性研究 · 非 HP / NVIDIA 官方支持</text>
-
-  <g filter="url(#shadow)">
-    <rect x="1408" y="50" width="580" height="540" rx="32" fill="#FFFFFF" stroke="#D8E4EF"/>
-    <image x="1418" y="60" width="560" height="520" href="${productData}" xlink:href="${productData}" clip-path="url(#productClip)"/>
-  </g>
-  <rect x="1452" y="500" width="252" height="42" rx="21" fill="#FFFFFF" fill-opacity="0.92" stroke="#D7E5F0"/>
-  <text x="1578" y="527" fill="#2B4E6C" text-anchor="middle" font-family="${mono}" font-size="15" font-weight="700">FIELD REPORT / 2026.12.02</text>
-</svg>`);
+const form = new FormData();
+form.append("prompt", prompt);
+form.append("negative_prompt", negativePrompt);
+form.append("size", requestSize);
+form.append("strength", strength);
+form.append(
+  "image[]",
+  new Blob([studioSource], { type: "image/png" }),
+  "xieqingyu-program-studio-banner.png",
+);
+form.append(
+  "image[]",
+  new Blob([hpReference], { type: "image/png" }),
+  "hp-logo-2025.png",
+);
 
 await mkdir(assets, { recursive: true });
-const output = path.join(assets, "hp-probook-440g8-studio-collaboration.png");
-await sharp({
-  create: { width: 2048, height: 640, channels: 4, background: "#FFFFFF" }
-})
-  .composite([{ input: overlay }])
-  .png({ compressionLevel: 9 })
-  .toFile(output);
+const output = path.join(
+  assets,
+  "hp-probook-440g8-studio-collaboration.png",
+);
+const metadata = path.join(
+  assets,
+  "hp-probook-440g8-studio-collaboration.json",
+);
 
-console.log(output);
+const started = Date.now();
+const response = await fetch(`${serviceUrl}/api/generate`, {
+  method: "POST",
+  body: form,
+});
+const body = await response.json().catch(async () => ({
+  error: { message: await response.text() },
+}));
+if (!response.ok) {
+  throw new Error(`Local Qwen request failed: HTTP ${response.status}: ${JSON.stringify(body)}`);
+}
+
+let bytes;
+if (body.image?.url) {
+  const imageResponse = await fetch(new URL(body.image.url, serviceUrl));
+  if (!imageResponse.ok) {
+    throw new Error(`Could not download local Qwen output: HTTP ${imageResponse.status}`);
+  }
+  bytes = Buffer.from(await imageResponse.arrayBuffer());
+} else {
+  const base64 =
+    body.data?.[0]?.b64_json ??
+    body.images?.[0]?.b64_json ??
+    body.images?.[0] ??
+    body.image;
+  if (typeof base64 !== "string") {
+    throw new Error(`Local Qwen response contained no image: ${JSON.stringify(body).slice(0, 1000)}`);
+  }
+  bytes = Buffer.from(
+    base64.replace(/^data:image\/png;base64,/, ""),
+    "base64",
+  );
+}
+
+const generatedImage = await sharp(bytes).metadata();
+if (generatedImage.format !== "png") {
+  throw new Error(
+    `Unexpected local Qwen output: ${generatedImage.format} ${generatedImage.width}x${generatedImage.height}`,
+  );
+}
+
+const qwenComposition =
+  generatedImage.width === finalWidth && generatedImage.height === finalHeight
+    ? bytes
+    : await sharp(bytes)
+        .resize(finalWidth, finalHeight, {
+          fit: "cover",
+          position: "centre",
+        })
+        .png({ compressionLevel: 9 })
+        .toBuffer();
+
+// Qwen owns the composition; restore the two official marks from source files so
+// the product names and corporate trademarks cannot acquire generated misspellings.
+const studio = await sharp(studioSource)
+  .trim({ background: "#ffffff", threshold: 8 })
+  .resize({ width: 880 })
+  .png()
+  .toBuffer({ resolveWithObject: true });
+const studioTop = Math.round((finalHeight - studio.info.height) / 2);
+const hp = await sharp(hpLogo, { density: 300 })
+  .resize(310, 310, { fit: "contain" })
+  .png()
+  .toBuffer();
+const cleanup = Buffer.from(`<svg width="${finalWidth}" height="${finalHeight}" xmlns="http://www.w3.org/2000/svg">
+  <rect x="80" y="120" width="920" height="400" fill="#FAFBFC"/>
+  <rect x="1090" y="120" width="840" height="400" fill="#FAFBFC"/>
+  <path d="M1034 166V474" stroke="#D8E4EF" stroke-width="2"/>
+</svg>`);
+const finalBytes = await sharp(qwenComposition)
+  .composite([
+    { input: cleanup },
+    { input: studio.data, left: 120, top: studioTop },
+    { input: hp, left: 1245, top: 165 },
+  ])
+  .png({ compressionLevel: 9 })
+  .toBuffer();
+
+await writeFile(output, finalBytes);
+await writeFile(
+  metadata,
+  `${JSON.stringify(
+    {
+      generator: "qwen-image-2.1-turbo",
+      execution: "local",
+      serviceUrl,
+      mode: "image-to-image",
+      requestSize,
+      finalSize: `${finalWidth}x${finalHeight}`,
+      upscaledAfterGeneration:
+        generatedImage.width !== finalWidth ||
+        generatedImage.height !== finalHeight,
+      generatedSize: `${generatedImage.width}x${generatedImage.height}`,
+      postprocess: "official-logo-cleanup",
+      strength: Number(strength),
+      referenceImages: [
+        "docs/assets/studio-banner-white.png",
+        "docs/assets/hp-logo-2025.svg",
+      ],
+      prompt,
+      negativePrompt,
+      createdAt: new Date().toISOString(),
+      elapsedSeconds: Number(((Date.now() - started) / 1000).toFixed(1)),
+      output: "docs/assets/hp-probook-440g8-studio-collaboration.png",
+      sha256: createHash("sha256").update(finalBytes).digest("hex"),
+    },
+    null,
+    2,
+  )}\n`,
+  "utf8",
+);
+
+console.log(
+  JSON.stringify(
+    {
+      output,
+      bytes: finalBytes.length,
+      requestSize,
+      generatedSize: `${generatedImage.width}x${generatedImage.height}`,
+      finalSize: `${finalWidth}x${finalHeight}`,
+      elapsedSeconds: Number(((Date.now() - started) / 1000).toFixed(1)),
+    },
+    null,
+    2,
+  ),
+);

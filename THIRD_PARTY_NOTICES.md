@@ -3,6 +3,14 @@
 本仓库分发 OpenCore EFI 与第三方二进制内核扩展。仓库原创的文档、配置整理和脱敏修改
 采用 [GNU General Public License v3.0](LICENSE)。该许可证不覆盖上游组件。
 
+## 视觉标志
+
+合作图右侧使用 HP Inc. 当前官方标志，源文件为
+[`docs/assets/hp-logo-2025.svg`](docs/assets/hp-logo-2025.svg)，取自
+[Wikimedia Commons: HP logo 2025](https://commons.wikimedia.org/wiki/File:HP_logo_2025.svg)。
+该标志由简单几何形状与文字构成，在来源页按公共领域版权标签提供；HP 名称与标志仍受
+商标权及其他权利约束。本仓库仅用于说明所测试设备，不表示 HP 对本项目背书或存在官方合作。
+
 ## EFI 内核扩展
 
 | 组件 | 版本 | 上游项目 |
